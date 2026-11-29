@@ -24,7 +24,7 @@ export function teamEmail(r, opts = {}) {
   const name = `${r.first_name} ${r.last_name}`
   const { domain, personal } = emailDomain(r.email)
   const { live, pending } = splitErps(r.erps)
-  const tools = (r.tools || []).map((k) => TOOL_NAMES.es[k] || k)
+  const tools = (r.tools || []).filter((k) => TOOL_NAMES.es[k]).map((k) => TOOL_NAMES.es[k])
   const plan = demoPlan(r)
   const when = new Date(r.created_at).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'full', timeStyle: 'short' })
   const lang = r.lang === 'en' ? 'Inglés' : 'Español'

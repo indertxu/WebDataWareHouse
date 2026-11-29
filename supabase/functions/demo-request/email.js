@@ -9,16 +9,14 @@ const T = {
     preheader: 'Hemos recibido tu solicitud. Te escribimos en menos de 24 horas para cerrar el día.',
     tag: 'Next Data · Datos financieros y operativos',
     hello: (n) => `Gracias, ${n}.`,
-    lead: 'Hemos recibido tu solicitud de demo de Next Data. Vas a ver cómo los datos financieros y operativos de todas tus sociedades llegan a un solo modelo, cuadrados y firmados, y cómo trabajan sobre él el Data Warehouse, la Consolidación, la Planificación y el Reporting.',
+    lead: 'Hemos recibido tu solicitud de demo de Next Data. Vas a ver cómo los datos financieros y operativos de todas tus sociedades llegan a un solo modelo, cuadrados y firmados, y cómo el Data Warehouse y el Reporting trabajan sobre él.',
     summary: 'Lo que nos has contado',
     rows: { name: 'Nombre', company: 'Empresa', size: 'Tamaño', entities: 'Sociedades', erps: 'ERPs', tools: 'Le interesa', email: 'Email' },
-    tools: { dw: 'Data Warehouse', conso: 'Consolidación', plan: 'Planificación', report: 'Reporting' },
+    tools: { dw: 'Data Warehouse', report: 'Reporting' },
     employees: 'empleados',
     seeTitle: 'Lo que verás en tu demo',
     see: {
       dw: ['Data Warehouse', (r) => `${r.erps && r.erps.length ? r.erps.join(', ') : 'Tus sistemas'} llegando a un modelo común, de bronze a gold, con cuadre y firma por sociedad y mes.`],
-      conso: ['Consolidación', (r) => `${r.entities_count ? `Tu grupo (${r.entities_count} sociedades)` : 'Tu grupo'} consolidado conforme a NOFCAC o NIIF, con la eliminación intercompañía automática.`],
-      plan: ['Planificación', () => 'Presupuesto y forecast por cuenta y por driver operativo, con los reales al lado.'],
       report: ['Reporting', () => 'KPIs financieros y operativos con drill-down hasta el apunte.'],
     },
     nextTitle: 'Qué pasa ahora',
@@ -41,16 +39,14 @@ const T = {
     preheader: "We've received your request. We'll write within 24 hours to set the date.",
     tag: 'Next Data · Financial and operational data',
     hello: (n) => `Thank you, ${n}.`,
-    lead: "We've received your Next Data demo request. You'll see how financial and operational data from every company in your group lands in one model, balanced and signed off, and how the Data Warehouse, Consolidation, Planning and Reporting all work on top of it.",
+    lead: "We've received your Next Data demo request. You'll see how financial and operational data from every company in your group lands in one model, balanced and signed off, and how the Data Warehouse and Reporting work on top of it.",
     summary: 'What you told us',
     rows: { name: 'Name', company: 'Company', size: 'Size', entities: 'Companies', erps: 'ERPs', tools: 'Interested in', email: 'Email' },
-    tools: { dw: 'Data Warehouse', conso: 'Consolidation', plan: 'Planning', report: 'Reporting' },
+    tools: { dw: 'Data Warehouse', report: 'Reporting' },
     employees: 'employees',
     seeTitle: "What you'll see in your demo",
     see: {
       dw: ['Data Warehouse', (r) => `${r.erps && r.erps.length ? r.erps.join(', ') : 'Your systems'} flowing into one common model, from bronze to gold, reconciled and signed off per company and month.`],
-      conso: ['Consolidation', (r) => `${r.entities_count ? `Your group (${r.entities_count} companies)` : 'Your group'} consolidated under Spanish GAAP or IFRS, with automatic intercompany elimination.`],
-      plan: ['Planning', () => 'Budget and forecast per account and per operational driver, with actuals alongside.'],
       report: ['Reporting', () => 'Financial and operational KPIs with drill-down to the entry.'],
     },
     nextTitle: 'What happens next',
@@ -78,7 +74,7 @@ export function confirmationEmail(row, opts) {
   const logo = opts.logoUrl
   const legal = opts.legalUrl
 
-  const order = ['dw', 'conso', 'plan', 'report']
+  const order = ['dw', 'report']
   const see = order.filter((k) => (row.tools || []).includes(k)).map((k) => [t.see[k][0], t.see[k][1](row)])
 
   const detail = [
@@ -87,7 +83,7 @@ export function confirmationEmail(row, opts) {
     [t.rows.size, `${row.company_size} ${t.employees}`],
     row.entities_count ? [t.rows.entities, row.entities_count] : null,
     row.erps && row.erps.length ? [t.rows.erps, row.erps.join(', ')] : null,
-    row.tools && row.tools.length ? [t.rows.tools, row.tools.map((k) => t.tools[k] ?? k).join(', ')] : null,
+    row.tools && row.tools.length ? [t.rows.tools, row.tools.filter((k) => t.tools[k]).map((k) => t.tools[k]).join(', ')] : null,
     [t.rows.email, row.email],
   ].filter(Boolean)
 

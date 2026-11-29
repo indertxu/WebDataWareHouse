@@ -7,13 +7,13 @@ import { onAnchor } from '../scroll.js'
 import { useMedia } from './Hero.jsx'
 
 /*
-  La plataforma: cuatro herramientas sobre los mismos datos.
+  La plataforma: dos herramientas sobre los mismos datos.
   A la izquierda las herramientas (van pasando solas hasta que la persona pulsa una);
   a la derecha una ventana de producto inventada que cambia de pantalla con cada herramienta.
 */
 const ease = [0.16, 1, 0.3, 1]
-const TOOL_ICON = { dw: 'db', conso: 'layers', plan: 'chart', report: 'eye' }
-const TOOL_ANCHOR = { dw: 'data-warehouse', conso: 'consolidacion', plan: 'planificacion', report: 'reporting' }
+const TOOL_ICON = { dw: 'db', report: 'eye' }
+const TOOL_ANCHOR = { dw: 'data-warehouse', report: 'reporting' }
 const ROTATE_MS = 6500
 
 /* ---------- Pantalla: Data Warehouse ---------- */
@@ -109,64 +109,6 @@ function Spark() {
   )
 }
 
-/* ---------- Pantalla: Consolidación ---------- */
-function ConsoScreen({ s }) {
-  const c = s.conso
-  return (
-    <div className="pf-conso">
-      <div className="pf-tags">
-        {c.tags.map((t, i) => <motion.span key={t} className="chip" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }}>{t}</motion.span>)}
-        <span className="chip chip-ok"><Icon name="check" size={12} stroke={2.6} /> {c.signed}</span>
-      </div>
-      <div className="pf-table">
-        <div className="pf-tr pf-th"><span /><span>{c.cols[0]}</span><span>{c.cols[1]}</span><span>{c.cols[2]}</span></div>
-        {c.rows.map((r, i) => (
-          <motion.div key={r[0]} className={`pf-tr ${i === c.rows.length - 1 ? 'is-total' : ''}`}
-            initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.1, duration: 0.45, ease }}>
-            <span>{r[0]}</span>
-            <span>{r[1]}</span>
-            <motion.span className="pf-elim" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 + i * 0.12 }}>{r[2]}</motion.span>
-            <motion.b initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.2 + i * 0.12 }}>{r[3]}</motion.b>
-          </motion.div>
-        ))}
-        <p className="pf-unit">{c.unit}</p>
-      </div>
-    </div>
-  )
-}
-
-/* ---------- Pantalla: Planificación ---------- */
-function PlanScreen({ s }) {
-  const p = s.plan
-  const W = 520, H = 170
-  const actual = [40, 44, 47, 45, 52, 55, 51, 49, 58, 61, 63, 70]
-  const budget = actual.map((v, i) => v * 1.09 + i * 0.4)
-  const fc = actual.map((v, i) => (i < 9 ? v : v * 1.06 + i * 0.6))
-  const x = (i) => (i / 11) * W
-  const y = (v) => H - ((v - 30) / 55) * H
-  const path = (arr) => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
-  return (
-    <div className="pf-plan">
-      <div className="pf-kpis">
-        {p.kpi.map(([k, v, d], i) => (
-          <motion.div key={k} className="pf-kpi" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }}>
-            <span>{k}</span><b>{v}</b><em>{d}</em>
-          </motion.div>
-        ))}
-      </div>
-      <div className="sc-card">
-        <div className="pf-legend"><span><i className="l-a" />{p.actual}</span><span><i className="l-b" />{p.budget}</span><span><i className="l-f" />{p.forecast}</span></div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="pf-chart" preserveAspectRatio="none" aria-hidden="true">
-          {[0.25, 0.5, 0.75].map((g) => <line key={g} x1="0" x2={W} y1={H * g} y2={H * g} className="pf-gl" />)}
-          <motion.path d={path(budget)} className="pf-l-b" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 0.2 }} />
-          <motion.path d={path(fc)} className="pf-l-f" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 0.5 }} />
-          <motion.path d={path(actual.slice(0, 10))} className="pf-l-a" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2 }} />
-        </svg>
-      </div>
-    </div>
-  )
-}
-
 /* ---------- Pantalla: Reporting ---------- */
 function ReportScreen({ s }) {
   const r = s.report
@@ -194,9 +136,9 @@ function ReportScreen({ s }) {
   )
 }
 
-const SCREENS = { dw: DwScreen, conso: ConsoScreen, plan: PlanScreen, report: ReportScreen }
+const SCREENS = { dw: DwScreen, report: ReportScreen }
 
-/* ---------- Núcleo: un solo modelo, cuatro herramientas ---------- */
+/* ---------- Núcleo: un solo modelo, dos herramientas ---------- */
 export default function Platform() {
   const { t } = useLang()
   const c = t.platform

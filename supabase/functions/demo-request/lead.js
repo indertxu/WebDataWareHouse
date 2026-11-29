@@ -1,8 +1,8 @@
 // Datos comunes del lead: prioridad, empresa y conectores. Lo usan el correo al equipo y el envío al CRM.
 
 export const TOOL_NAMES = {
-  es: { dw: 'Data Warehouse', conso: 'Consolidación', plan: 'Planificación', report: 'Reporting' },
-  en: { dw: 'Data Warehouse', conso: 'Consolidation', plan: 'Planning', report: 'Reporting' },
+  es: { dw: 'Data Warehouse', report: 'Reporting' },
+  en: { dw: 'Data Warehouse', report: 'Reporting' },
 }
 
 // Fuentes que hoy conectamos sin desarrollo adicional
@@ -29,7 +29,6 @@ export function scoreLead(row) {
   const tools = (row.tools || []).length
   if (tools >= 3) { score += 2; reasons.push(`${tools} herramientas`) }
   else if (tools === 2) { score += 1; reasons.push('2 herramientas') }
-  if ((row.tools || []).includes('conso') && ent >= 2) { score += 1; reasons.push('consolida un grupo') }
   const { personal } = emailDomain(row.email)
   if (personal) { score -= 1; reasons.push('email personal') }
   const priority = score >= 6 ? 'alta' : score >= 3 ? 'media' : 'baja'
@@ -50,10 +49,8 @@ export function demoPlan(row) {
   const steps = []
   const erps = (row.erps || []).join(', ') || 'sus fuentes'
   if (t.includes('dw')) steps.push(`Data Warehouse: ${erps} llegando a gold, con cuadre y firma por sociedad.`)
-  if (t.includes('conso')) steps.push(`Consolidación: árbol de ${row.entities_count || 'sus'} sociedades, métodos y eliminación intercompañía.`)
-  if (t.includes('plan')) steps.push('Planificación: presupuesto por driver operativo con reales al lado.')
   if (t.includes('report')) steps.push('Reporting: KPIs financieros y operativos con drill-down hasta el apunte.')
-  if (!steps.length) steps.push('Visión general de la plataforma y las cuatro herramientas.')
+  if (!steps.length) steps.push('Visión general de la plataforma: Data Warehouse y Reporting.')
   return steps
 }
 
@@ -79,7 +76,7 @@ export function crmPayload(row) {
       title: `Demo Next Data · ${row.company}`,
       product: 'Next Data',
       tools: row.tools || [],
-      tool_names: (row.tools || []).map((k) => TOOL_NAMES.es[k] || k),
+      tool_names: (row.tools || []).filter((k) => TOOL_NAMES.es[k]).map((k) => TOOL_NAMES.es[k]),
       priority: lead.priority,
       score: lead.score,
       score_reasons: lead.reasons,
