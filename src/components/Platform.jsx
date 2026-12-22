@@ -102,9 +102,9 @@ function Spark() {
   const line = pts.map((p, i) => `${i ? 'L' : 'M'}${(i * step).toFixed(1)},${(H - (p / 90) * H).toFixed(1)}`).join(' ')
   return (
     <svg className="sc-area" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="pf-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6EE7B7" stopOpacity=".35" /><stop offset="1" stopColor="#6EE7B7" stopOpacity="0" /></linearGradient></defs>
+      <defs><linearGradient id="pf-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#12B98A" stopOpacity=".35" /><stop offset="1" stopColor="#12B98A" stopOpacity="0" /></linearGradient></defs>
       <motion.path d={`${line} L${W},${H} L0,${H} Z`} fill="url(#pf-a)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9, duration: 0.6 }} />
-      <motion.path d={line} fill="none" stroke="#6EE7B7" strokeWidth="2.5" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.3, delay: 0.2, ease: 'easeInOut' }} />
+      <motion.path d={line} fill="none" stroke="#12B98A" strokeWidth="2.5" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.3, delay: 0.2, ease: 'easeInOut' }} />
     </svg>
   )
 }

@@ -73,8 +73,8 @@ export function crmPayload(row) {
       erps: row.erps || [],
     },
     deal: {
-      title: `Demo Next Data · ${row.company}`,
-      product: 'Next Data',
+      title: `Demo Atebiz Data · ${row.company}`,
+      product: 'Atebiz Data',
       tools: row.tools || [],
       tool_names: (row.tools || []).filter((k) => TOOL_NAMES.es[k]).map((k) => TOOL_NAMES.es[k]),
       priority: lead.priority,

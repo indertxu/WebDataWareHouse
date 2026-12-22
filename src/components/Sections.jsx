@@ -403,7 +403,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
-          <Logo />
+          <Logo tagline />
           <p>{c.line}</p>
         </div>
         <nav aria-label={c.product}>
@@ -421,7 +421,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="wrap footer-base">
-        <span>© 2026 Next Finance</span>
+        <span>© 2026 Atebiz</span>
         <span>{c.demo}</span>
       </div>
     </footer>

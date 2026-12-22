@@ -2,8 +2,8 @@
 // Lo que todavía no está disponible lleva soon: true y se muestra con la etiqueta «Próximamente».
 export default {
   meta: {
-    title: 'Next Data · Plataforma de datos financieros y operativos para grupos: data warehouse y reporting',
-    description: 'Next Data conecta tus ERPs, bases de datos y ficheros, une contabilidad y datos operativos (ventas, unidades, plantilla, stock) en un modelo común, cuadrado y firmado, y sobre esos mismos datos te da informes y KPIs con drill-down hasta el apunte. Para grupos de sociedades.',
+    title: 'Atebiz Data · Plataforma de datos financieros y operativos para grupos: data warehouse y reporting',
+    description: 'Atebiz Data conecta tus ERPs, bases de datos y ficheros, une contabilidad y datos operativos (ventas, unidades, plantilla, stock) en un modelo común, cuadrado y firmado, y sobre esos mismos datos te da informes y KPIs con drill-down hasta el apunte. Para grupos de sociedades.',
   },
   soon: 'Próximamente',
   nav: {
@@ -22,11 +22,12 @@ export default {
     menu: 'Menú',
     close: 'Cerrar',
   },
+  brand: { tagline: 'Tu éxito, nuestro negocio' },
   hero: {
     tags: ['Datos financieros y operativos para grupos', 'Google BigQuery o Microsoft Fabric'],
-    title1: 'Todos los datos de tu grupo.',
-    rotate: ['Un solo modelo.', 'Finanzas y operaciones.', 'Del dato al informe.', 'Cuadrado y firmado.'],
-    sub: 'Next Data conecta tus ERPs, bases de datos y ficheros y une tu contabilidad con tus datos operativos (ventas, unidades, plantilla, stock) en un modelo común. Sobre esos mismos datos, informes y KPIs hasta el apunte. Todo en la nube, con un solo acceso.',
+    title1: 'Tu éxito,',
+    rotate: ['nuestro negocio.'],
+    sub: 'Atebiz Data conecta tus ERPs, bases de datos y ficheros y une tu contabilidad con tus datos operativos (ventas, unidades, plantilla, stock) en un modelo común. Sobre esos mismos datos, informes y KPIs hasta el apunte. Todo en la nube, con un solo acceso.',
     primary: 'Solicitar demo',
     secondary: 'Ver cómo funciona',
     note: 'Te enseñamos la plataforma en 30 minutos, con un caso como el tuyo. Te respondemos en menos de 24 h.',
@@ -62,7 +63,7 @@ export default {
     title: 'El cierre no debería empezar copiando Excel.',
     sub: 'Cada sociedad tiene su ERP, los datos operativos viven en otros sistemas y cada herramienta guarda su propia copia. Así, cada cierre empieza exportando, cuadrando y volviendo a copiar.',
     before: 'Hoy',
-    after: 'Con Next Data',
+    after: 'Con Atebiz Data',
     hint: 'Pulsa para comparar',
     tallyBefore: 'copias de los mismos datos',
     tallyAfter: 'modelo de datos para todo',
@@ -115,7 +116,7 @@ export default {
   layers: {
     kicker: 'Data Warehouse',
     title: 'Del ERP a un modelo de grupo, en tres capas.',
-    sub: 'Next Data lee tus ERPs y sistemas operativos y lleva cada apunte, cada pedido y cada fila de plantilla de bronze a gold: cuadrado, firmado y publicado por sociedad y mes.',
+    sub: 'Atebiz Data lee tus ERPs y sistemas operativos y lleva cada apunte, cada pedido y cada fila de plantilla de bronze a gold: cuadrado, firmado y publicado por sociedad y mes.',
     recordTitle: 'El mismo apunte, en cada capa',
     steps: [
       {
@@ -171,7 +172,7 @@ export default {
   repo: {
     kicker: 'Repositorio',
     title: 'Un repositorio con todos tus datos, listo para quien los necesite.',
-    sub: 'El gold de Next Data no es solo la base de nuestras herramientas. Es un repositorio de todos tus datos con un único modelo, y un catálogo de tablas y columnas para que cualquiera sepa qué hay y qué significa.',
+    sub: 'El gold de Atebiz Data no es solo la base de nuestras herramientas. Es un repositorio de todos tus datos con un único modelo, y un catálogo de tablas y columnas para que cualquiera sepa qué hay y qué significa.',
     who: 'Quién accede',
     audiences: [
       { key: 'you', name: 'Tú', text: 'Conecta tu BI o tus hojas de cálculo a datos que ya cuadran.', via: 'Power BI · Looker · Excel' },
@@ -193,14 +194,14 @@ export default {
   },
   report: {
     kicker: 'Reporting',
-    title: 'Next Reporting: del KPI a la línea en un clic.',
+    title: 'Atebiz Reporting: del KPI a la línea en un clic.',
     sub: 'Informes y KPIs financieros y operativos integrados en la plataforma. Pulsa cualquier cifra y baja hasta el apunte.',
     levels: ['Grupo', 'Sociedad', 'Cuenta', 'Apuntes'],
     start: 'Ingresos del grupo',
     back: 'Volver',
     hint: 'Pulsa una barra para bajar un nivel',
-    features: ['KPIs operativos junto a los financieros: margen por unidad, coste por empleado', 'Lee de tus datos en Next Data o de Konsolidator', 'Planes Low, Base, Pro y Max', 'En Pro y Max, un estudio para diseñar tus propias estructuras de informe', 'También disponible como aplicación independiente'],
-    link: 'Conoce Next Reporting',
+    features: ['KPIs operativos junto a los financieros: margen por unidad, coste por empleado', 'Lee directamente de tus datos en Atebiz Data', 'Planes Low, Base, Pro y Max', 'En Pro y Max, un estudio para diseñar tus propias estructuras de informe', 'También disponible como aplicación independiente'],
+    link: 'Conoce Atebiz Reporting',
   },
   security: {
     kicker: 'Seguridad y nube',
@@ -219,7 +220,7 @@ export default {
 
   floating: 'Solicitar demo',
   faq: {
-    contact: { title: '¿Otra pregunta?', text: 'Escríbenos y te responde el equipo que implanta Next Data, no un bot.', email: 'consultancy@atebiz.com', cta: 'Solicitar demo' },
+    contact: { title: '¿Otra pregunta?', text: 'Escríbenos y te responde el equipo que implanta Atebiz Data, no un bot.', email: 'consultancy@atebiz.com', cta: 'Solicitar demo' },
     kicker: 'Preguntas',
     title: 'Lo que siempre nos preguntan.',
     items: [
@@ -227,7 +228,6 @@ export default {
       { q: '¿Solo trabajáis datos financieros?', a: 'No. Contabilidad y datos operativos (ventas por producto, unidades, plantilla, stock o producción) entran en el mismo modelo, por sociedad, centro y mes, para cruzarlos sin hojas de cálculo.' },
       { q: '¿Qué ERPs conectáis?', a: 'Hoy Business Central y SQL Server, además de mapeos en Excel y el Secure file drop. Estamos añadiendo más.' },
       { q: '¿Dónde están mis datos?', a: 'En Google Cloud (BigQuery por defecto) o, si lo prefieres, en Microsoft Fabric.' },
-      { q: 'Ya uso Konsolidator, ¿qué gano?', a: 'Datos cuadrados, mapeados y firmados enviados automáticamente, con simulación previa y confirmación antes de cada envío.' },
       { q: '¿Cuánto tarda la implantación?', a: 'Se implanta por módulos: empiezas por el Data Warehouse y añades el reporting cuando quieras. Licencia por herramienta según volumen de datos e implantación en un pago único por módulo. En la demo te damos el plan.' },
     ],
   },
@@ -312,10 +312,10 @@ export default {
     },
   },
   footer: {
-    line: 'Next Data es la plataforma de datos financieros y operativos de Next Finance.',
+    line: 'Atebiz Data es la plataforma de datos financieros y operativos de Atebiz.',
     product: 'Plataforma',
-    company: 'Next Finance',
-    links: { cookies: 'Cookies', login: 'Acceso clientes', reporting: 'Next Reporting', privacy: 'Privacidad', legal: 'Aviso legal', contact: 'Contacto' },
+    company: 'Atebiz',
+    links: { cookies: 'Cookies', login: 'Acceso clientes', reporting: 'Atebiz Reporting', privacy: 'Privacidad', legal: 'Aviso legal', contact: 'Contacto' },
     demo: 'Datos de ejemplo: Grupo Norvia',
   },
 }

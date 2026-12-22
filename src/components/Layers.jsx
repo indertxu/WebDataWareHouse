@@ -35,7 +35,7 @@ function Plate({ cx, cy, a = 150, b = 75, t = 16, kind, active, label, idx }) {
       <polygon points={pts([T, R, B, Lf])} fill={m.top} />
       {rows.map((r, i) => (
         <line key={i} x1={r.s[0]} y1={r.s[1]} x2={r.e[0]} y2={r.e[1]}
-          stroke={r.hi ? '#047857' : m.line} strokeWidth={r.hi ? 3 : 2} strokeLinecap="round"
+          stroke={r.hi ? '#0c875f' : m.line} strokeWidth={r.hi ? 3 : 2} strokeLinecap="round"
           strokeDasharray={kind === 'bronze' ? '7 5' : undefined} opacity={r.hi ? 0.95 : 0.55} />
       ))}
       <text x={cx + a + 18} y={cy + 6} className="ly-label" fill="currentColor">{label}</text>

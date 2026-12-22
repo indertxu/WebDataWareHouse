@@ -3,7 +3,7 @@
 // Con los secretos RESEND_API_KEY + DEMO_NOTIFY_TO envía:
 //   1) un aviso interno al equipo (DEMO_NOTIFY_TO)
 //   2) un correo de agradecimiento con estilo Atebiz a la persona que pidió la demo
-// Opcionales: DEMO_NOTIFY_FROM (remitente), DEMO_SITE_URL (enlace "Volver a Next Data" si no se puede deducir).
+// Opcionales: DEMO_NOTIFY_FROM (remitente), DEMO_SITE_URL (enlace "Volver a Atebiz Data" si no se puede deducir).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { confirmationEmail } from "./email.js";
@@ -18,7 +18,7 @@ const ALLOWED_ORIGINS = [
   /^https:\/\/[a-z0-9-]+\.vercel\.app$/,
 ];
 const PUBLIC_ORIGINS = ALLOWED_ORIGINS.slice(2);
-const LOGO_URL = "https://www.atebiz.com/logo.png";
+const LOGO_URL = "https://nextdata.atebiz.com/icon-192.png";
 const LEGAL_URL = "https://www.atebiz.com/legal";
 const DASHBOARD_URL = "https://supabase.com/dashboard/project/gmcawsapzkzmgrtiqebv/editor";
 
@@ -162,7 +162,7 @@ Deno.serve(async (req) => {
 
   const key = Deno.env.get("RESEND_API_KEY");
   const teamTo = (Deno.env.get("DEMO_NOTIFY_TO") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-  const from = Deno.env.get("DEMO_NOTIFY_FROM") ?? "Next Data <onboarding@resend.dev>";
+  const from = Deno.env.get("DEMO_NOTIFY_FROM") ?? "Atebiz Data <onboarding@resend.dev>";
   if (key && teamTo.length) {
     const [team, thanks] = await Promise.allSettled([
       notifyTeam(row as Row, key, teamTo, from, crm),

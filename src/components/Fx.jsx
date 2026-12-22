@@ -86,7 +86,7 @@ export function GhostCursor({ pos, click }) {
   return (
     <motion.span className="ghost" aria-hidden="true" initial={{ opacity: 0, x: pos.x, y: pos.y }}
       animate={{ opacity: 1, x: pos.x, y: pos.y }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 120, damping: 20 }}>
-      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19 5 3Z" fill="#F0FDF7" stroke="#03140D" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19 5 3Z" fill="#FFFFFF" stroke="#000000" strokeWidth="1.6" strokeLinejoin="round" /></svg>
       <AnimatePresence>{click && <motion.i key={click} initial={{ scale: 0.2, opacity: 0.9 }} animate={{ scale: 2.4, opacity: 0 }} transition={{ duration: 0.6 }} />}</AnimatePresence>
     </motion.span>
   )

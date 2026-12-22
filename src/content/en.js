@@ -1,8 +1,8 @@
 // All English copy. Same shape as es.js. Items not yet available carry soon: true ("Coming soon").
 export default {
   meta: {
-    title: 'Next Data · Financial and operational data platform for groups: data warehouse and reporting',
-    description: 'Next Data connects your ERPs, databases and files, brings accounting and operational data (sales, units, headcount, stock) into one common model, reconciled and signed off, and on that same data gives you reports and KPIs with drill-down to the entry. Built for groups of companies.',
+    title: 'Atebiz Data · Financial and operational data platform for groups: data warehouse and reporting',
+    description: 'Atebiz Data connects your ERPs, databases and files, brings accounting and operational data (sales, units, headcount, stock) into one common model, reconciled and signed off, and on that same data gives you reports and KPIs with drill-down to the entry. Built for groups of companies.',
   },
   soon: 'Coming soon',
   nav: {
@@ -21,11 +21,12 @@ export default {
     menu: 'Menu',
     close: 'Close',
   },
+  brand: { tagline: 'Your success, our business' },
   hero: {
     tags: ['Financial and operational data for groups', 'Google BigQuery or Microsoft Fabric'],
-    title1: "All your group's data.",
-    rotate: ['One model.', 'Finance and operations.', 'From data to report.', 'Reconciled, signed off.'],
-    sub: 'Next Data connects your ERPs, databases and files and brings your accounting together with your operational data (sales, units, headcount, stock) in one common model. On that same data, reports and KPIs down to the entry. All in the cloud, with one login.',
+    title1: 'Your success,',
+    rotate: ['our business.'],
+    sub: 'Atebiz Data connects your ERPs, databases and files and brings your accounting together with your operational data (sales, units, headcount, stock) in one common model. On that same data, reports and KPIs down to the entry. All in the cloud, with one login.',
     primary: 'Request a demo',
     secondary: 'See how it works',
     note: "We'll show you the platform in 30 minutes, with a case like yours. We reply within 24 h.",
@@ -61,7 +62,7 @@ export default {
     title: "Closing the books shouldn't start by copying spreadsheets.",
     sub: 'Every company has its own ERP, operational data lives in other systems and every tool keeps its own copy. So every close starts by exporting, reconciling and copying all over again.',
     before: 'Today',
-    after: 'With Next Data',
+    after: 'With Atebiz Data',
     hint: 'Tap to compare',
     tallyBefore: 'copies of the same data',
     tallyAfter: 'data model for everything',
@@ -114,7 +115,7 @@ export default {
   layers: {
     kicker: 'Data Warehouse',
     title: 'From ERP to one group model, in three layers.',
-    sub: 'Next Data reads your ERPs and operational systems and takes every journal line, every order and every headcount row from bronze to gold: reconciled, signed off and published per company and month.',
+    sub: 'Atebiz Data reads your ERPs and operational systems and takes every journal line, every order and every headcount row from bronze to gold: reconciled, signed off and published per company and month.',
     recordTitle: 'The same journal line, in each layer',
     steps: [
       {
@@ -170,7 +171,7 @@ export default {
   repo: {
     kicker: 'Repository',
     title: 'One repository for all your data, ready for whoever needs it.',
-    sub: "Next Data's gold layer isn't just the base for our tools. It is a repository of all your data, financial and operational, in one model, with a catalog of tables and columns so anyone knows what's there and what it means.",
+    sub: "Atebiz Data's gold layer isn't just the base for our tools. It is a repository of all your data, financial and operational, in one model, with a catalog of tables and columns so anyone knows what's there and what it means.",
     who: "Who's accessing",
     audiences: [
       { key: 'you', name: 'You', text: 'Connect your BI tool or spreadsheets to data that already reconciles.', via: 'Power BI · Looker · Excel' },
@@ -192,14 +193,14 @@ export default {
   },
   report: {
     kicker: 'Reporting',
-    title: 'Next Reporting: from KPI to line in one click.',
+    title: 'Atebiz Reporting: from KPI to line in one click.',
     sub: 'Financial and operational reports and KPIs built into the platform. Click any figure and drill down to the entry.',
     levels: ['Group', 'Company', 'Account', 'Entries'],
     start: 'Group revenue',
     back: 'Back',
     hint: 'Click a bar to go down a level',
-    features: ['Operational KPIs next to financial ones: margin per unit, cost per employee', 'Reads from your data in Next Data or from Konsolidator', 'Low, Base, Pro and Max plans', 'Pro and Max include a studio to design your own report structures', 'Also available as a standalone app'],
-    link: 'Discover Next Reporting',
+    features: ['Operational KPIs next to financial ones: margin per unit, cost per employee', 'Reads straight from your data in Atebiz Data', 'Low, Base, Pro and Max plans', 'Pro and Max include a studio to design your own report structures', 'Also available as a standalone app'],
+    link: 'Discover Atebiz Reporting',
   },
   security: {
     kicker: 'Security and cloud',
@@ -218,7 +219,7 @@ export default {
 
   floating: 'Request a demo',
   faq: {
-    contact: { title: 'Another question?', text: 'Write to us and the team that implements Next Data will answer, not a bot.', email: 'consultancy@atebiz.com', cta: 'Request a demo' },
+    contact: { title: 'Another question?', text: 'Write to us and the team that implements Atebiz Data will answer, not a bot.', email: 'consultancy@atebiz.com', cta: 'Request a demo' },
     kicker: 'FAQ',
     title: 'What we always get asked.',
     items: [
@@ -226,7 +227,6 @@ export default {
       { q: 'Is it only for financial data?', a: 'No. Accounting and operational data (sales by product, units, headcount, stock or production) land in the same model, by company, cost centre and month, so you can combine them without spreadsheets.' },
       { q: 'Which ERPs do you connect?', a: "Today Business Central and SQL Server, plus Excel mapping and Secure file drop. We're adding more." },
       { q: 'Where is my data?', a: 'On Google Cloud (BigQuery by default) or, if you prefer, on Microsoft Fabric.' },
-      { q: 'I already use Konsolidator, what do I gain?', a: 'Reconciled, mapped and signed-off data sent automatically, with a dry run and confirmation before every send.' },
       { q: 'How long does implementation take?', a: 'It is rolled out module by module: start with the Data Warehouse and add reporting whenever you want. Licences per tool based on data volume, and a one-off implementation fee per module. We give you the plan in the demo.' },
     ],
   },
@@ -311,10 +311,10 @@ export default {
     },
   },
   footer: {
-    line: "Next Data is Next Finance's financial and operational data platform.",
+    line: "Atebiz Data is Atebiz's financial and operational data platform.",
     product: 'Platform',
-    company: 'Next Finance',
-    links: { cookies: 'Cookies', login: 'Customer login', reporting: 'Next Reporting', privacy: 'Privacy', legal: 'Legal notice', contact: 'Contact' },
+    company: 'Atebiz',
+    links: { cookies: 'Cookies', login: 'Customer login', reporting: 'Atebiz Reporting', privacy: 'Privacy', legal: 'Legal notice', contact: 'Contact' },
     demo: 'Sample data: Norvia Group',
   },
 }

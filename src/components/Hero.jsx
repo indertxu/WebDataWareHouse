@@ -39,7 +39,8 @@ function useTypewriter(line1, phrases, reduce) {
         j++
         setB(ph.slice(0, j))
         if (j < ph.length) timer = setTimeout(loopB, 52)
-        else { deleting = true; timer = setTimeout(loopB, 2600) }
+        else if (phrases.length > 1) { deleting = true; timer = setTimeout(loopB, 2600) }
+        else setPhase('done') // una sola frase: se queda escrita
       } else {
         j--
         setB(ph.slice(0, j))
@@ -80,7 +81,7 @@ export default function Hero() {
       <motion.div className="hero-glow" style={{ y: glowY }} aria-hidden="true" />
       <div className="wrap hero-copy">
         <motion.div className="hero-tags" {...fade(0)}>
-          <span className="tag tag-strong">Next Data</span>
+          <span className="tag tag-strong">Atebiz Data</span>
           <span className="tag">{h.tags[0]}</span>
         </motion.div>
         <h1 className="h1" aria-label={`${h.title1} ${h.rotate[0]}`}>
@@ -90,7 +91,7 @@ export default function Hero() {
           </span>
           <span className="tw-line hl-2" aria-hidden="true">
             <span className="tw-ghost">{longest}</span>
-            <span className="tw-text"><span className="tw-grad">{tw.b}</span>{tw.phase !== 'l1' && <i className="tw-caret" />}</span>
+            <span className="tw-text"><span className="tw-grad">{tw.b}</span>{tw.phase === 'l2' && <i className="tw-caret" />}</span>
           </span>
         </h1>
         <div className="hero-row">

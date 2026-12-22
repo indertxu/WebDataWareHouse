@@ -79,9 +79,9 @@ function Check({ x, y, on, delay }) {
   return (
     <g transform={`translate(${x},${y})`}>
       <circle r="9" className="fd-check-bg" />
-      <motion.circle r="9" fill="#34D399" initial={{ scale: 0, opacity: 0 }}
+      <motion.circle r="9" fill="#12B98A" initial={{ scale: 0, opacity: 0 }}
         animate={on ? { scale: 1, opacity: 1 } : {}} transition={{ delay, duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }} />
-      <motion.path d="M-4,0.5 L-1.2,3.2 L4.2,-2.6" fill="none" stroke="#03140D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"
+      <motion.path d="M-4,0.5 L-1.2,3.2 L4.2,-2.6" fill="none" stroke="#000000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"
         initial={{ pathLength: 0 }} animate={on ? { pathLength: 1 } : {}} transition={{ delay: delay + 0.15, duration: 0.35 }} />
     </g>
   )
@@ -147,7 +147,7 @@ function LayerCard({ box, layer, mode, start, delay, lang }) {
   )
 }
 
-function Particles({ d, n = 3, dur = 2.6, color = '#6EE7B7', r = 2.6, offset = 0 }) {
+function Particles({ d, n = 3, dur = 2.6, color = '#12B98A', r = 2.6, offset = 0 }) {
   return Array.from({ length: n }).map((_, i) => (
     <circle key={i} r={r} fill={color} className="fd-particle" opacity="0">
       <animateMotion dur={`${dur}s`} begin={`${offset + (i * dur) / n}s`} repeatCount="indefinite" path={d} />
@@ -200,7 +200,7 @@ export default function FlowDiagram({ start, mode = 'h', p, lang }) {
         <g filter="url(#fd-glow)">
           {srcD.map((d, i) => <Particles key={d} d={d} n={3} dur={2.4 + i * 0.3} color={METAL.bronze} offset={i * 0.4} />)}
           {linkD.map((d, i) => <Particles key={d} d={d} n={2} dur={1.2} color={i === 0 ? METAL.silver : METAL.gold} offset={i * 0.3} />)}
-          {outD.map((d, i) => (p.outputs[i].ghost ? null : <Particles key={d} d={d} n={2} dur={2.2} color="#6EE7B7" offset={i * 0.5} />))}
+          {outD.map((d, i) => (p.outputs[i].ghost ? null : <Particles key={d} d={d} n={2} dur={2.2} color="#12B98A" offset={i * 0.5} />))}
           {trayD && <Particles d={trayD} n={1} dur={3.2} color="#FBBF24" r={2.2} offset={1} />}
         </g>
       )}
@@ -220,7 +220,7 @@ export default function FlowDiagram({ start, mode = 'h', p, lang }) {
               <text x="40" y={s.h / 2 - 2} className="fd-name">{src.name}</text>
               <text x="40" y={s.h / 2 + 14} className="fd-mono">{src.sub}</text>
               {!src.ghost && (
-                <circle cx={s.w - 14} cy={s.h / 2} r="3.5" fill="#34D399" className={live ? 'fd-pulse' : ''} />
+                <circle cx={s.w - 14} cy={s.h / 2} r="3.5" fill="#12B98A" className={live ? 'fd-pulse' : ''} />
               )}
             </g>
           </motion.g>
