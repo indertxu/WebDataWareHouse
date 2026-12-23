@@ -129,28 +129,66 @@ const orbit = {
   },
 }
 
-/* ---------- Plataforma: cuatro módulos alrededor del mismo núcleo ---------- */
+/* ---------- Plataforma: cinco módulos alrededor del mismo núcleo ---------- */
 const modules = {
   size: 1.2, scatter: 60,
-  rot: (t) => [0.42, t * 0.16],
-  make(N) { return { ...alloc(N), a: new Float32Array(4), r: Float32Array.from({ length: N }, rng(41)) } },
+  rot: (t) => [0.46, t * 0.16],
+  make(N) { return { ...alloc(N), a: new Float32Array(5), r: Float32Array.from({ length: N }, rng(41)) } },
   tick(o, t, dt, C, P) {
-    const N = o.pos.length / 3
-    for (let k = 0; k < 4; k++) o.a[k] += ((P.module === k ? 1 : 0) - o.a[k]) * Math.min(1, dt * 4)
+    const N = o.pos.length / 3, M = (N / 10) | 0, D = 0.82
+    for (let k = 0; k < 5; k++) o.a[k] += ((P.module === k ? 1 : 0) - o.a[k]) * Math.min(1, dt * 4)
+    const bob = (an) => Math.sin(an * 2 + t * 0.6) * 0.07
     for (let i = 0; i < N; i++) {
-      const s = i % 10, n = (i / 10) | 0, M = (N / 10) | 0
+      const s = i % 10, n = (i / 10) | 0
       if (s < 3) { // núcleo: el gold
         const q = fib(n * 3 + s, M * 3 + 3), b = 0.3 + 0.012 * Math.sin(t * 2 + q[1] * 5)
         setP(o, i, q[0] * b, q[1] * b, q[2] * b); setC(o, i, C.gold, 0.95); continue
       }
-      const k = (s - 3) % 4, an = (k / 4) * TAU, ac = o.a[k], D = 0.8, cx = Math.cos(an) * D, cz = Math.sin(an) * D, cy = Math.sin(an * 2 + t * 0.6) * 0.07
-      if (s === 9 || (s >= 7 && n % 3 === 0)) { // enlaces: el dato sale del núcleo
-        const u = (o.r[i] + t * 0.16) % 1, w = lerp(0.3, 0.62, u) / 0.8, kk = n % 4, aa = (kk / 4) * TAU
-        setP(o, i, Math.cos(aa) * D * w, Math.sin(aa * 2 + t * 0.6) * 0.07 * w + Math.sin(u * 9 + t) * 0.012, Math.sin(aa) * D * w); setC(o, i, C.lime, 0.35 + o.a[kk] * 0.65); continue
+      if (s > 7) { // enlaces: el dato sale del núcleo
+        const k = n % 5, an = (k / 5) * TAU, u = (o.r[i] + t * 0.16) % 1, w = lerp(0.3, 0.64, u) / 0.82
+        setP(o, i, Math.cos(an) * D * w, bob(an) * w + Math.sin(u * 9 + t) * 0.012, Math.sin(an) * D * w); setC(o, i, C.lime, 0.35 + o.a[k] * 0.65); continue
       }
-      const q = fib(n * 2 + (s > 6 ? 1 : 0), M * 2 + 2), b = 0.17 + ac * 0.08
-      setP(o, i, cx + q[0] * b, cy + q[1] * b, cz + q[2] * b)
-      setC(o, i, mixC(k % 2 ? C.em : C.mint, C.lime, ac), 0.55 + ac * 0.45)
+      const k = s - 3, an = (k / 5) * TAU, ac = o.a[k], q = fib(n, M + 1), b = 0.155 + ac * 0.085
+      setP(o, i, Math.cos(an) * D + q[0] * b, bob(an) + q[1] * b, Math.sin(an) * D + q[2] * b)
+      setC(o, i, mixC(k % 2 ? C.em : C.mint, C.lime, ac), 0.6 + ac * 0.4)
+    }
+  },
+}
+
+/* ---------- Consolidación: seis sociedades, un perímetro ----------
+   convertir: cada moneda (color) pasa a ser la misma · sumar: aparece el perímetro
+   eliminar: desaparecen los hilos intercompañía · atribuir: el 20 % externo de UK se separa */
+const CO = [30.1, 20.8, 11.5, 8.2, 4.8, 6].map((v) => 0.1 + 0.17 * Math.sqrt(v / 30.1))
+const IC = [[0, 1], [0, 2], [1, 4], [0, 3], [2, 4]]
+const perimeter = {
+  size: 1.15, scatter: 60,
+  rot: (t) => [0.36, t * 0.14],
+  make(N) { return { ...alloc(N), s: Float32Array.from([0, 0, 0, 0]), r: Float32Array.from({ length: N * 2 }, rng(66)) } },
+  tick(o, t, dt, C, P) {
+    const N = o.pos.length / 3, S = o.s
+    for (let k = 0; k < 4; k++) S[k] += ((P.conso >= k ? 1 : 0) - S[k]) * Math.min(1, dt * 3.4)
+    const own = [C.mint, C.warn, C.bronze, C.silver, C.gold, C.white], R = lerp(0.6, 0.46, S[3])
+    const at = (k) => { const a = (k / 5) * TAU + 0.4; return k === 5 ? [1.12, -0.12, 0.1] : [Math.cos(a) * R, Math.sin(k * 2.1 + t * 0.5) * 0.07 + (k % 2 ? 0.17 : -0.1), Math.sin(a) * R] }
+    const pos = [0, 1, 2, 3, 4, 5].map(at), M = (N / 12) | 0
+    for (let i = 0; i < N; i++) {
+      const s = i % 12, n = (i / 12) | 0, r1 = o.r[i * 2], r2 = o.r[i * 2 + 1]
+      if (s < 2) { // perímetro
+        const q = fib(n * 2 + s, M * 2 + 2), b = 0.9 + (1 - S[1]) * 0.12
+        setP(o, i, q[0] * b, q[1] * b, q[2] * b); setC(o, i, mixC(C.em, C.lime, S[3]), S[1] * (0.42 + S[3] * 0.4)); continue
+      }
+      if (s < 9) { // sociedades, con tamaño según sus ventas
+        const m = i % 20, k = m < 6 ? 0 : m < 11 ? 1 : m < 14 ? 2 : m < 17 ? 3 : m < 19 ? 4 : 5, p = pos[k], q = fib((r1 * 900) | 0, 900), b = CO[k]
+        const ext = k === 1 && q[1] > 0.6, half = k === 2 && q[0] > 0, lift = ext ? S[3] * 0.14 : 0
+        setP(o, i, p[0] + q[0] * b, p[1] + q[1] * b + lift, p[2] + q[2] * b)
+        const c = mixC(own[k], k === 5 ? C.silver : k % 2 ? C.mint : C.em, S[1])
+        setC(o, i, ext ? mixC(c, C.white, S[3]) : c, half ? lerp(0.9, 0.16, S[1]) : k === 5 ? 0.6 : 0.92); continue
+      }
+      if (s < 11) { // hilos intercompañía
+        const [a, b] = IC[n % IC.length], p = pos[a], q = pos[b], u = (r1 + t * 0.14) % 1, h = Math.sin(u * Math.PI) * 0.3
+        setP(o, i, lerp(p[0], q[0], u) + (r2 - 0.5) * 0.012, lerp(p[1], q[1], u) + h, lerp(p[2], q[2], u)); setC(o, i, C.warn, 0.95 * (1 - S[2])); continue
+      }
+      const u = (r1 + t * 0.1) % 1, p = pos[5] // la asociada entra en una sola línea
+      setP(o, i, p[0] * (1 - u), p[1] * (1 - u), p[2] * (1 - u)); setC(o, i, C.silver, S[1] * 0.75 * Math.sin(u * Math.PI))
     }
   },
 }
@@ -310,4 +348,4 @@ const word = {
   },
 }
 
-export const SHAPES = { dot, cube, river, copies, orbit, modules, layers, database, bars, terrain, drill, lock, word }
+export const SHAPES = { dot, cube, river, copies, orbit, modules, layers, database, bars, perimeter, terrain, drill, lock, word }

@@ -8,13 +8,13 @@ import { onAnchor } from '../scroll.js'
 import { useMedia } from './Hero.jsx'
 
 /*
-  La plataforma: cuatro módulos sobre los mismos datos.
+  La plataforma: cinco módulos sobre los mismos datos.
   A la izquierda las herramientas (van pasando solas hasta que la persona pulsa una);
   a la derecha una ventana de producto inventada que cambia de pantalla con cada herramienta.
 */
 const ease = [0.16, 1, 0.3, 1]
-const TOOL_ICON = { dw: 'db', ifrs: 'doc', fpa: 'chart', report: 'eye' }
-const TOOL_ANCHOR = { dw: 'data-warehouse', ifrs: 'ifrs', fpa: 'fpa', report: 'reporting' }
+const TOOL_ICON = { dw: 'db', ifrs: 'doc', conso: 'layers', fpa: 'chart', report: 'eye' }
+const TOOL_ANCHOR = { dw: 'data-warehouse', ifrs: 'ifrs', conso: 'consolidacion', fpa: 'fpa', report: 'reporting' }
 const ROTATE_MS = 6500
 
 /* ---------- Pantalla: Data Warehouse ---------- */
@@ -137,6 +137,29 @@ function IfrsScreen({ s }) {
   )
 }
 
+/* ---------- Pantalla: Consolidación ---------- */
+function ConsoScreen({ s }) {
+  const c = s.conso, last = c.rows.length - 1
+  return (
+    <div className="pf-conso">
+      <div className="pf-tags">
+        {c.tags.map((x) => <span key={x} className="chip">{x}</span>)}
+        <span className="chip chip-ok"><Icon name="check" size={12} stroke={2.6} /> {c.signed}</span>
+      </div>
+      <div className="sc-card">
+        <div className="pf-tr pf-th"><span>{c.unit}</span>{c.cols.map((h) => <span key={h}>{h}</span>)}</div>
+        {c.rows.map((r, i) => (
+          <motion.div key={r[0]} className={`pf-tr ${i === last ? 'is-total' : ''}`}
+            initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 + i * 0.08, duration: 0.45, ease }}>
+            <span>{r[0]}</span><span>{r[1]}</span><span className="pf-elim">{r[2]}</span><b>{r[3]}</b>
+          </motion.div>
+        ))}
+        <p className="pf-drill"><Icon name="trace" size={13} stroke={2.2} /> {c.trace}</p>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- Pantalla: FP&A ---------- */
 function PlanScreen({ s }) {
   const p = s.plan
@@ -196,9 +219,9 @@ function ReportScreen({ s }) {
   )
 }
 
-const SCREENS = { dw: DwScreen, ifrs: IfrsScreen, fpa: PlanScreen, report: ReportScreen }
+const SCREENS = { dw: DwScreen, ifrs: IfrsScreen, conso: ConsoScreen, fpa: PlanScreen, report: ReportScreen }
 
-/* ---------- Núcleo: un solo modelo, cuatro módulos ---------- */
+/* ---------- Núcleo: un solo modelo, cinco módulos ---------- */
 export default function Platform() {
   const { t } = useLang()
   const c = t.platform

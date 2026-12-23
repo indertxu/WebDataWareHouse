@@ -12,12 +12,13 @@ const T = {
     lead: 'Hemos recibido tu solicitud de demo de Atebiz Data. Vas a ver cómo los datos financieros y operativos de todas tus sociedades llegan a un solo modelo, cuadrados y firmados, y cómo los módulos que has elegido trabajan sobre él.',
     summary: 'Lo que nos has contado',
     rows: { name: 'Nombre', company: 'Empresa', size: 'Tamaño', entities: 'Sociedades', erps: 'ERPs', tools: 'Le interesa', email: 'Email' },
-    tools: { dw: 'Data Warehouse', ifrs: 'IFRS', fpa: 'FP&A', report: 'Reporting' },
+    tools: { dw: 'Data Warehouse', ifrs: 'IFRS', conso: 'Consolidación', fpa: 'FP&A', report: 'Reporting' },
     employees: 'empleados',
     seeTitle: 'Lo que verás en tu demo',
     see: {
       dw: ['Data Warehouse', (r) => `${r.erps && r.erps.length ? r.erps.join(', ') : 'Tus sistemas'} llegando a un modelo común, de bronze a gold, con cuadre y firma por sociedad y mes.`],
       ifrs: ['IFRS', () => 'La NIIF 16 calculada con tus contratos: pasivo, derecho de uso y asientos de ajuste local → NIIF por sociedad y mes.'],
+      conso: ['Consolidación', (r) => `${r.entities_count ? `Tu grupo (${r.entities_count} sociedades)` : 'Tu grupo'} consolidado con NOFCAC o NIIF, con la eliminación intercompañía y cada cifra abierta hasta el apunte.`],
       fpa: ['FP&A', () => 'Presupuesto y forecast por cuenta y por driver, sobre tus reales, con aprobación y puente de EBITDA.'],
       report: ['Reporting', () => 'KPIs financieros y operativos con drill-down hasta el apunte.'],
     },
@@ -44,12 +45,13 @@ const T = {
     lead: "We've received your Atebiz Data demo request. You'll see how financial and operational data from every company in your group lands in one model, balanced and signed off, and how the modules you picked work on top of it.",
     summary: 'What you told us',
     rows: { name: 'Name', company: 'Company', size: 'Size', entities: 'Companies', erps: 'ERPs', tools: 'Interested in', email: 'Email' },
-    tools: { dw: 'Data Warehouse', ifrs: 'IFRS', fpa: 'FP&A', report: 'Reporting' },
+    tools: { dw: 'Data Warehouse', ifrs: 'IFRS', conso: 'Consolidation', fpa: 'FP&A', report: 'Reporting' },
     employees: 'employees',
     seeTitle: "What you'll see in your demo",
     see: {
       dw: ['Data Warehouse', (r) => `${r.erps && r.erps.length ? r.erps.join(', ') : 'Your systems'} flowing into one common model, from bronze to gold, reconciled and signed off per company and month.`],
       ifrs: ['IFRS', () => 'IFRS 16 calculated on your own leases: liability, right of use and local → IFRS adjustment entries per company and month.'],
+      conso: ['Consolidation', (r) => `${r.entities_count ? `Your group (${r.entities_count} companies)` : 'Your group'} consolidated under Spanish GAAP or IFRS, with intercompany elimination and every figure open down to the entry.`],
       fpa: ['FP&A', () => 'Budget and forecast by account and by driver, on your actuals, with approval and an EBITDA bridge.'],
       report: ['Reporting', () => 'Financial and operational KPIs with drill-down to the entry.'],
     },
@@ -78,7 +80,7 @@ export function confirmationEmail(row, opts) {
   const logo = opts.logoUrl
   const legal = opts.legalUrl
 
-  const order = ['dw', 'ifrs', 'fpa', 'report']
+  const order = ['dw', 'ifrs', 'conso', 'fpa', 'report']
   const see = order.filter((k) => (row.tools || []).includes(k)).map((k) => [t.see[k][0], t.see[k][1](row)])
 
   const detail = [

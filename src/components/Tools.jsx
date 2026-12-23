@@ -238,6 +238,118 @@ export function Ifrs() {
 }
 
 /* =========================================================
+   Consolidación: de seis sociedades a un grupo, en cuatro pasos
+   ========================================================= */
+// Ventas en M € al cierre de octubre. eur = al 100 % · share = lo que entra · ic = ventas a otras sociedades del grupo
+const GROUP = [
+  { k: 'ibe', cur: 'EUR', rate: 1, eur: 30.1, share: 1, ic: 4.3 },
+  { k: 'uk', cur: 'GBP', rate: 0.859, eur: 20.8, share: 1, ic: 2.4 },
+  { k: 'mex', cur: 'MXN', rate: 21.5, eur: 23, share: 0.5, ic: 0.3 },
+  { k: 'ret', cur: 'EUR', rate: 1, eur: 8.2, share: 1, ic: 0.3 },
+  { k: 'inc', cur: 'USD', rate: 1.17, eur: 4.8, share: 1, ic: 0.2 },
+  { k: 'log', cur: 'EUR', rate: 1, eur: 9.4, share: 0, ic: 0 }, // equivalencia: no suma ventas
+]
+const NET = 7.4, GOODWILL = 0.3, MINORITY = 0.4 // resultado, amortización anual del fondo de comercio y 20 % de UK
+const SPOT = ['uk', 'mex', 'ibe', 'uk'] // la sociedad que mejor explica cada paso
+
+function Steps({ id, items, step, onPick, dark }) {
+  return (
+    <div className={`seg cs-steps ${dark ? 'seg-dark' : ''}`} role="tablist">
+      {items.map((x, i) => (
+        <button key={x.name} role="tab" aria-selected={step === i} className={`seg-btn ${step === i ? 'is-on' : ''}`} onClick={() => onPick(i)}>
+          {step === i && <motion.span layoutId={id} className={`seg-pill ${dark ? 'is-after' : ''}`} transition={spring} />}
+          <span>{x.name}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function Consolidation() {
+  const { t, lang } = useLang()
+  const c = t.conso
+  const [step, setStep] = useState(0)
+  const [sel, setSel] = useState(null) // null = la del paso
+  const [frame, setFrame] = useState(0)
+  const [touched, setTouched] = useState(false)
+  const sec = useRef(null)
+  const inView = useInView(sec, { margin: '-30% 0px -30% 0px' })
+  useAuto(inView && !touched, 3600, () => setStep((s) => (s + 1) % 4))
+  useEffect(() => { field.conso = step }, [step])
+  const go = (i) => { setTouched(true); setSel(null); setStep(i) }
+  const pick = (k) => { setTouched(true); setSel(k) }
+  const nf = (n) => new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n)
+  const money = (n) => (lang === 'es' ? `${nf(n)} M €` : `€${nf(n)}M`)
+  const cur = sel || SPOT[step], co = c.rows[cur]
+  const agg = GROUP.reduce((a, x) => a + x.eur * x.share, 0), ic = GROUP.reduce((a, x) => a + x.ic, 0)
+  const net = NET - (frame === 0 ? GOODWILL : 0)
+  const cell = (on) => `cs-c ${on ? 'is-in' : ''}`
+
+  return (
+    <section className="section conso" id="consolidacion" ref={sec}>
+      <Opener shape="perimeter" flip kicker={c.kicker} title={c.title} sub={c.sub}>
+        <Steps id="cs-a" items={c.steps} step={step} onPick={go} />
+      </Opener>
+      <div className="wrap">
+        <Reveal tilt className="panel cs-panel">
+          <div className="cs-bar">
+            <Steps id="cs-b" items={c.steps} step={step} onPick={go} dark />
+            <div className="seg seg-dark cs-frame" role="tablist">
+              {c.frames.map((f, i) => (
+                <button key={f} role="tab" aria-selected={frame === i} className={`seg-btn ${frame === i ? 'is-on' : ''}`} onClick={() => { setTouched(true); setFrame(i) }}>
+                  {frame === i && <motion.span layoutId="cs-f" className="seg-pill is-after" transition={spring} />}
+                  <span>{f}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="cs-grid">
+            <div className="cs-table">
+              <div className="cs-tr cs-th">{c.cols.map((h) => <span key={h}>{h}</span>)}</div>
+              {GROUP.map((x) => {
+                const [name, method] = c.rows[x.k], own = x.eur * x.rate, part = x.eur * x.share
+                return (
+                  <button key={x.k} className={`cs-tr ${x.k === cur ? 'is-on' : ''}`} onClick={() => pick(x.k)}>
+                    <span className="cs-name"><b>{name}</b><i>{method}</i></span>
+                    <span className="cs-c is-in">{nf(own)} <i>{x.cur}</i></span>
+                    <span className="cs-c is-in">{step === 0 ? nf(x.eur) : x.share ? nf(part) : '—'}</span>
+                    <span className={`${cell(step >= 2)} is-ic`}>{x.ic ? `−${nf(x.ic)}` : '—'}</span>
+                    <span className={`${cell(step >= 2)} is-sum`}>{x.share ? nf(part - x.ic) : '—'}</span>
+                  </button>
+                )
+              })}
+              <div className="cs-tr cs-total">
+                <span className="cs-name"><b>{c.total}</b></span><span />
+                <span className={cell(step >= 1)}>{nf(agg)}</span>
+                <span className={`${cell(step >= 2)} is-ic`}>−{nf(ic)}</span>
+                <span className={`${cell(step >= 2)} is-sum`}>{money(agg - ic)}</span>
+              </div>
+            </div>
+            <div className="cs-side">
+              <div className="cs-note" key={step}>
+                <b>{c.steps[step].name}</b>
+                <p>{c.steps[step].text}</p>
+              </div>
+              <div className="cs-note is-co" key={cur}>
+                <b>{co[0]}</b>
+                <p>{co[2]}</p>
+              </div>
+              <div className={`cs-res ${step >= 3 ? 'is-in' : ''}`}>
+                <span className="cs-res-t">{c.result}<b>{money(net)}</b></span>
+                <span className="cs-split" aria-hidden="true"><i style={{ flexGrow: net - MINORITY }} /><i style={{ flexGrow: MINORITY }} /></span>
+                <span className="cs-keys"><span>{c.split[0]} <b>{nf(net - MINORITY)}</b></span><span>{c.split[1]} <b>{nf(MINORITY)}</b></span></span>
+                <p>{c.goodwill[frame]}</p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+        <Checks items={c.features} cols={4} />
+      </div>
+    </section>
+  )
+}
+
+/* =========================================================
    FP&A: escenarios y driver
    ========================================================= */
 const ACT = [4.9, 5.1, 5.6, 5.4, 5.9, 6.2, 5.7, 5.3, 6.1, 6.4, 6.6, 7.4] // M € al mes (2026)
@@ -298,7 +410,7 @@ export function Planning() {
 
   return (
     <section className="section plan" id="fpa">
-      <Opener shape="terrain" flip kicker={c.kicker} title={c.title} sub={c.sub} />
+      <Opener shape="terrain" kicker={c.kicker} title={c.title} sub={c.sub} />
       <div className="wrap">
         <div className="plan-grid tool-body">
         <div className="tool-aside">
@@ -381,7 +493,7 @@ export function Reporting() {
 
   return (
     <section className="section report" id="reporting">
-      <Opener shape="drill" kicker={c.kicker} title={c.title} sub={c.sub} />
+      <Opener shape="drill" flip kicker={c.kicker} title={c.title} sub={c.sub} />
       <div className="wrap">
         <div className="report-grid tool-body">
         <Reveal tilt className="panel report-panel">
