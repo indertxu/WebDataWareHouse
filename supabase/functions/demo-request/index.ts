@@ -38,7 +38,7 @@ const json = (body: unknown, status: number, headers: Record<string, string>) =>
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 const SIZES = ["1-10", "11-50", "51-200", "201-500", "501-1000", "1000+"];
 const ENTITIES = ["1", "2-5", "6-15", "16-50", "50+"];
-const TOOLS = ["dw", "report"];
+const TOOLS = ["dw", "ifrs", "fpa", "report"];
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : null);
 const text = (v: unknown, max: number) => {
   const s = typeof v === "string" ? v.replace(/\s+/g, " ").trim() : "";

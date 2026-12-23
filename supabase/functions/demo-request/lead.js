@@ -1,8 +1,8 @@
 // Datos comunes del lead: prioridad, empresa y conectores. Lo usan el correo al equipo y el envío al CRM.
 
 export const TOOL_NAMES = {
-  es: { dw: 'Data Warehouse', report: 'Reporting' },
-  en: { dw: 'Data Warehouse', report: 'Reporting' },
+  es: { dw: 'Data Warehouse', ifrs: 'IFRS', fpa: 'FP&A', report: 'Reporting' },
+  en: { dw: 'Data Warehouse', ifrs: 'IFRS', fpa: 'FP&A', report: 'Reporting' },
 }
 
 // Fuentes que hoy conectamos sin desarrollo adicional
@@ -49,8 +49,10 @@ export function demoPlan(row) {
   const steps = []
   const erps = (row.erps || []).join(', ') || 'sus fuentes'
   if (t.includes('dw')) steps.push(`Data Warehouse: ${erps} llegando a gold, con cuadre y firma por sociedad.`)
+  if (t.includes('ifrs')) steps.push('IFRS: NIIF 16 con sus propios contratos, del pasivo y el derecho de uso a los asientos local → NIIF.')
+  if (t.includes('fpa')) steps.push('FP&A: presupuesto y forecast por driver sobre sus reales, con aprobación y puente de EBITDA.')
   if (t.includes('report')) steps.push('Reporting: KPIs financieros y operativos con drill-down hasta el apunte.')
-  if (!steps.length) steps.push('Visión general de la plataforma: Data Warehouse y Reporting.')
+  if (!steps.length) steps.push('Visión general de la plataforma: Data Warehouse, IFRS, FP&A y Reporting.')
   return steps
 }
 

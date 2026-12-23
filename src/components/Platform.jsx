@@ -7,13 +7,13 @@ import { onAnchor } from '../scroll.js'
 import { useMedia } from './Hero.jsx'
 
 /*
-  La plataforma: dos herramientas sobre los mismos datos.
+  La plataforma: cuatro módulos sobre los mismos datos.
   A la izquierda las herramientas (van pasando solas hasta que la persona pulsa una);
   a la derecha una ventana de producto inventada que cambia de pantalla con cada herramienta.
 */
 const ease = [0.16, 1, 0.3, 1]
-const TOOL_ICON = { dw: 'db', report: 'eye' }
-const TOOL_ANCHOR = { dw: 'data-warehouse', report: 'reporting' }
+const TOOL_ICON = { dw: 'db', ifrs: 'doc', fpa: 'chart', report: 'eye' }
+const TOOL_ANCHOR = { dw: 'data-warehouse', ifrs: 'ifrs', fpa: 'fpa', report: 'reporting' }
 const ROTATE_MS = 6500
 
 /* ---------- Pantalla: Data Warehouse ---------- */
@@ -109,6 +109,65 @@ function Spark() {
   )
 }
 
+/* ---------- Pantalla: IFRS ---------- */
+function IfrsScreen({ s }) {
+  const r = s.ifrs
+  const pays = [100, 98, 96, 93, 90, 86, 81, 75, 66, 58, 47, 38]
+  return (
+    <div className="pf-ifrs">
+      <div className="pf-kpis">
+        {r.kpi.map(([k, v, d], i) => (
+          <motion.div key={k} className="pf-kpi" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }}>
+            <span>{k}</span><b>{v}</b><em className={i === 2 ? 'up' : ''}>{d}</em>
+          </motion.div>
+        ))}
+      </div>
+      <div className="sc-card">
+        <p className="sc-t">{r.chart}</p>
+        <div className="pf-bars is-pay">
+          {pays.map((b, i) => (
+            <motion.span key={i} style={{ originY: 1 }}
+              initial={{ scaleY: 0 }} animate={{ scaleY: b / 100 }} transition={{ duration: 0.7, delay: 0.15 + i * 0.04, ease }} />
+          ))}
+        </div>
+        <p className="pf-drill"><Icon name="check" size={13} stroke={2.6} /> {r.checks}</p>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- Pantalla: FP&A ---------- */
+function PlanScreen({ s }) {
+  const p = s.plan
+  const W = 520, H = 170
+  const actual = [40, 44, 47, 45, 52, 55, 51, 49, 58, 61, 63, 70]
+  const budget = actual.map((v, i) => v * 1.09 + i * 0.4)
+  const fc = actual.map((v, i) => (i < 9 ? v : v * 1.06 + i * 0.6))
+  const x = (i) => (i / 11) * W
+  const y = (v) => H - ((v - 30) / 55) * H
+  const path = (arr) => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  return (
+    <div className="pf-plan">
+      <div className="pf-kpis">
+        {p.kpi.map(([k, v, d], i) => (
+          <motion.div key={k} className="pf-kpi" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.08 }}>
+            <span>{k}</span><b>{v}</b><em className={i < 2 ? 'up' : ''}>{d}</em>
+          </motion.div>
+        ))}
+      </div>
+      <div className="sc-card">
+        <div className="pf-legend"><span><i className="l-a" />{p.actual}</span><span><i className="l-b" />{p.budget}</span><span><i className="l-f" />{p.forecast}</span></div>
+        <svg viewBox={`0 0 ${W} ${H}`} className="pf-chart" preserveAspectRatio="none" aria-hidden="true">
+          {[0.25, 0.5, 0.75].map((g) => <line key={g} x1="0" x2={W} y1={H * g} y2={H * g} className="pf-gl" />)}
+          <motion.path d={path(budget)} className="pf-l-b" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 0.2 }} />
+          <motion.path d={path(fc)} className="pf-l-f" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 0.5 }} />
+          <motion.path d={path(actual.slice(0, 10))} className="pf-l-a" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2 }} />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- Pantalla: Reporting ---------- */
 function ReportScreen({ s }) {
   const r = s.report
@@ -136,9 +195,9 @@ function ReportScreen({ s }) {
   )
 }
 
-const SCREENS = { dw: DwScreen, report: ReportScreen }
+const SCREENS = { dw: DwScreen, ifrs: IfrsScreen, fpa: PlanScreen, report: ReportScreen }
 
-/* ---------- Núcleo: un solo modelo, dos herramientas ---------- */
+/* ---------- Núcleo: un solo modelo, cuatro módulos ---------- */
 export default function Platform() {
   const { t } = useLang()
   const c = t.platform

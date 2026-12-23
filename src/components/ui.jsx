@@ -27,6 +27,7 @@ const P = {
   play: <path d="M7 4l13 8-13 8V4Z" />,
   db: <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>,
   plus: <path d="M12 5v14M5 12h14" />,
+  doc: <><path d="M6 2.5h9l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5Z" /><path d="M14.5 2.5V7H19M8.5 12h7M8.5 15.5h7M8.5 19h4" /></>,
   layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></>,
   chart: <><path d="M3 3v18h18" /><path d="m7 15 4-4 3 3 5-6" /></>,
   lock: <><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></>,

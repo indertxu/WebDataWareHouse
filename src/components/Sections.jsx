@@ -54,11 +54,11 @@ export function Faq() {
 const SIZES = ['1-10', '11-50', '51-200', '201-500', '501-1000', '1000+']
 const ENTITIES = ['1', '2-5', '6-15', '16-50', '50+']
 const ERPS = ['Business Central', 'SAP', 'Sage', 'a3ERP', 'Odoo', 'Holded', 'NetSuite', 'Excel']
-const TOOLS = ['dw', 'report']
+const TOOLS = ['dw', 'ifrs', 'fpa', 'report']
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 /* Icono de cada herramienta en el formulario */
-const TOOL_ICON = { dw: 'db', report: 'eye' }
+const TOOL_ICON = { dw: 'db', ifrs: 'doc', fpa: 'chart', report: 'eye' }
 
 /* Tarjeta "Tu demo": se va rellenando mientras eliges */
 function DemoTicket({ c, v }) {

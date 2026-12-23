@@ -8,7 +8,7 @@ import Platform from './components/Platform.jsx'
 import Layers from './components/Layers.jsx'
 import { Trust } from './components/Security.jsx'
 import Backdrop, { ScrollBar } from './components/Backdrop.jsx'
-import { Repository, Reporting } from './components/Tools.jsx'
+import { Repository, Ifrs, Planning, Reporting } from './components/Tools.jsx'
 import { Faq, Cta, Footer, FloatingCta } from './components/Sections.jsx'
 import { setLenis } from './scroll.js'
 import Consent from './components/Consent.jsx'
@@ -45,7 +45,9 @@ export default function App() {
         {/* Capítulo 01 · Data Warehouse: las tres capas y el repositorio */}
         <Layers />
         <Repository />
-        {/* Capítulo 02 · Reporting */}
+        {/* Capítulos 02-04 · IFRS, FP&A y Reporting */}
+        <Ifrs />
+        <Planning />
         <Reporting />
         <Trust />
         <Faq />
