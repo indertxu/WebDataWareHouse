@@ -1,5 +1,7 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
+import Cut from './Cut.jsx'
+import { Stage } from '../field/Field.jsx'
 
 /* ---------- Icons (trazos tipo lucide, 24x24) ---------- */
 const P = {
@@ -61,39 +63,31 @@ export function Button({ children, variant = 'primary', arrow, href, onClick, ty
 
 /* ---------- Section head: etiqueta → título → entradilla, en orden ---------- */
 const ease = [0.16, 1, 0.3, 1]
-export function SectionHead({ kicker, title, sub, align = 'left', dark = false, num, big = false }) {
+export function SectionHead({ kicker, title, sub, children }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -12% 0px' })
   const reduce = useReducedMotion()
   const v = (delay) => ({
-    initial: reduce ? false : { opacity: 0, y: 22, filter: 'blur(6px)' },
-    animate: inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined,
-    transition: { duration: 0.75, ease, delay },
+    initial: reduce ? false : { opacity: 0, y: 18 },
+    animate: inView ? { opacity: 1, y: 0 } : undefined,
+    transition: { duration: 0.8, ease, delay },
   })
-  const words = typeof title === 'string' ? title.split(' ') : null
   return (
-    <div ref={ref} className={`shead shead-${align} ${dark ? 'on-dark' : ''} ${big && num ? 'has-num' : ''}`}>
-      {big && num && (
-        <motion.span className="ch-num" aria-hidden="true"
-          initial={reduce ? false : { opacity: 0, x: -40 }} animate={inView ? { opacity: 1, x: 0 } : undefined}
-          transition={{ duration: 1.2, ease }}>{num}</motion.span>
-      )}
-      {kicker && <motion.p className="kicker" {...v(0)}>{num && <span className="k-num">{num}</span>}{kicker}</motion.p>}
-      {words ? (
-        <h2 className="h2" aria-label={title}>
-          {words.map((w, i) => (
-            <Fragment key={i}>
-              <span className="w" aria-hidden="true">
-                <motion.span className="w-in"
-                  initial={reduce ? false : { y: '108%', rotate: 4 }}
-                  animate={inView ? { y: '0%', rotate: 0 } : undefined}
-                  transition={{ duration: 0.9, ease, delay: 0.08 + i * 0.045 }}>{w}</motion.span>
-              </span>{i < words.length - 1 ? ' ' : ''}
-            </Fragment>
-          ))}
-        </h2>
-      ) : <motion.h2 className="h2" {...v(0.09)}>{title}</motion.h2>}
-      {sub && <motion.p className="lead" {...v(0.12 + (words ? words.length * 0.045 : 0.1))}>{sub}</motion.p>}
+    <div ref={ref} className="shead">
+      {kicker && <motion.p className="kicker" {...v(0)}>{kicker}</motion.p>}
+      <Cut className="h2" label={title} delay={0.05}>{title}</Cut>
+      {sub && <motion.p className="lead" {...v(0.45)}>{sub}</motion.p>}
+      {children && <motion.div className="shead-more" {...v(0.6)}>{children}</motion.div>}
+    </div>
+  )
+}
+
+/* ---------- Apertura de sección: el titular a un lado, la nube de datos al otro ---------- */
+export function Opener({ shape, flip = false, stage, ...head }) {
+  return (
+    <div className={`wrap opener ${flip ? 'is-flip' : ''}`}>
+      <SectionHead {...head} />
+      <Stage shape={shape}>{stage}</Stage>
     </div>
   )
 }

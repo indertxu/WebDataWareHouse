@@ -28,13 +28,13 @@
   --grid: rgba(10, 53, 39, .05);
   --glow: rgba(18, 185, 138, .22);
 
-  --panel-bg: linear-gradient(180deg, #0F1513, #070A09);
-  --panel-solid: #0B0F0D;
+  --panel-bg: linear-gradient(168deg, #103A2C 0%, #0A2219 42%, #06140F 100%);
+  --panel-solid: #0A2219;
   --panel-fg: #FFFFFF;
   --panel-fg-2: #B5BDB9;
-  --panel-fg-3: #8A9690;
+  --panel-fg-3: #93A69D;
   --panel-line: rgba(255, 255, 255, .1);
-  --panel-block: rgba(255, 255, 255, .035);
+  --panel-block: rgba(255, 255, 255, .045);
   --panel-block-line: rgba(255, 255, 255, .08);
 
   --bronze: #D89A6A;
@@ -51,8 +51,9 @@
   --bounce: cubic-bezier(.34, 1.56, .64, 1);
   --font: "Inter Variable", "Inter", system-ui, sans-serif;
   --display: "Space Grotesk Variable", "Space Grotesk", "Inter Variable", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --max: 1280px;
+  --mono: "Inter Variable", "Inter", system-ui, sans-serif;
+  --code: "JetBrains Mono", ui-monospace, monospace;
+  --max: 1320px;
   --gutter: clamp(16px, 4vw, 40px);
   color-scheme: light;
 }
@@ -81,8 +82,8 @@
   --nav-bg: rgba(0, 0, 0, .66);
   --grid: rgba(255, 255, 255, .035);
   --glow: rgba(18, 185, 138, .18);
-  --panel-bg: linear-gradient(180deg, #0F1513, #070A09);
-  --panel-solid: #0B0F0D;
+  --panel-bg: linear-gradient(168deg, #103A2C 0%, #0A2219 42%, #06140F 100%);
+  --panel-solid: #0A2219;
   --shadow-card: 0 12px 30px -20px rgba(0, 0, 0, .6);
   --shadow-focus: 0 40px 80px -30px rgba(0, 0, 0, .8);
   color-scheme: dark;

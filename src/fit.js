@@ -24,7 +24,7 @@ export function useFitSections() {
       const wide = window.innerWidth >= 900
       const H = window.innerHeight
       for (const s of sections) {
-        const wraps = [...s.children].filter((c) => c.classList.contains('wrap'))
+        const wraps = [...s.children].filter((c) => c.classList.contains('wrap') && !c.classList.contains('opener'))
         if (!wraps.length) continue
         const cur = parseFloat(wraps[0].style.zoom || '1')
         if (!wide) { if (cur !== 1) wraps.forEach((w) => { w.style.zoom = '' }); continue }
@@ -40,7 +40,7 @@ export function useFitSections() {
     const schedule = () => { if (!raf) raf = requestAnimationFrame(fit) }
     // al cambiar el contenido (pestañas, drill-down, modos) se vuelve a medir
     const ro = new ResizeObserver(schedule)
-    sections.forEach((s) => [...s.children].forEach((c) => c.classList.contains('wrap') && ro.observe(c)))
+    sections.forEach((s) => [...s.children].forEach((c) => c.classList.contains('wrap') && !c.classList.contains('opener') && ro.observe(c)))
     window.addEventListener('resize', schedule)
     document.fonts?.ready.then(schedule)
     schedule()

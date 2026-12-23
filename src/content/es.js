@@ -81,7 +81,7 @@ export default {
   },
   platform: {
     kicker: 'La plataforma',
-    title: 'Un acceso. Cuatro módulos. Los mismos datos.',
+    title: 'Un acceso.\nCuatro módulos.\nLos mismos datos.',
     sub: 'Todo vive en la nube: cualquier persona de tu empresa ve lo mismo, desde cualquier navegador. Contratas solo los módulos que necesitas.',
     core: 'Los cuatro leen el mismo gold',
     auto: 'Pulsa una para verla',

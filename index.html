@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Atebiz Data · Plataforma de datos financieros y operativos para grupos: data warehouse, NIIF, FP&amp;A y reporting</title>
     <meta name="description" content="Atebiz Data conecta tus ERPs, bases de datos y ficheros, une contabilidad y datos operativos (ventas, unidades, plantilla, stock) en un modelo común, cuadrado y firmado, y sobre esos mismos datos calcula la NIIF 16, presupuesta y te da informes y KPIs con drill-down hasta el apunte. Para grupos de sociedades." />
-    <meta name="theme-color" content="#F7F8F7" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:title" content="Atebiz Data · Plataforma de datos financieros y operativos para grupos: data warehouse, NIIF, FP&amp;A y reporting" />
     <meta property="og:description" content="Atebiz Data conecta tus ERPs, bases de datos y ficheros, une contabilidad y datos operativos (ventas, unidades, plantilla, stock) en un modelo común, cuadrado y firmado, y sobre esos mismos datos calcula la NIIF 16, presupuesta y te da informes y KPIs con drill-down hasta el apunte. Para grupos de sociedades." />
     <meta property="og:type" content="website" />
@@ -24,11 +24,10 @@
     <link rel="manifest" href="/site.webmanifest" />
     <script>
       try {
-        var t = localStorage.getItem('nd-theme');
-        if (t === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          // la barra del navegador del móvil, del mismo color que la página
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#000000');
+        // el negro es el fondo de la marca; el claro solo si la persona lo elige
+        if (localStorage.getItem('ab-theme') === 'light') {
+          document.documentElement.removeAttribute('data-theme');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F7F8F7');
         }
       } catch (e) {}
     </script>

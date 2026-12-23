@@ -7,7 +7,8 @@ import Problem from './components/Problem.jsx'
 import Platform from './components/Platform.jsx'
 import Layers from './components/Layers.jsx'
 import { Trust } from './components/Security.jsx'
-import Backdrop, { ScrollBar } from './components/Backdrop.jsx'
+import { ScrollBar } from './components/Backdrop.jsx'
+import Field from './field/Field.jsx'
 import { Repository, Ifrs, Planning, Reporting } from './components/Tools.jsx'
 import { Faq, Cta, Footer, FloatingCta } from './components/Sections.jsx'
 import { setLenis } from './scroll.js'
@@ -32,7 +33,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main">Saltar al contenido</a>
-      <Backdrop />
+      <Field />
       <ScrollBar />
       <Nav />
       <FloatingCta />

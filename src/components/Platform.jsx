@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { Icon, SectionHead, useCountUp } from './ui.jsx'
+import { Icon, Opener, useCountUp } from './ui.jsx'
 import { Cube } from './Logo.jsx'
+import { field } from '../field/params.js'
 import { useLang } from '../i18n.jsx'
 import { onAnchor } from '../scroll.js'
 import { useMedia } from './Hero.jsx'
@@ -243,12 +244,13 @@ export default function Platform() {
   }
 
   const Screen = SCREENS[active]
+  useEffect(() => { field.module = c.tools.findIndex((x) => x.key === active) }, [active, c.tools])
   const tool = c.tools.find((x) => x.key === active)
 
   return (
     <section className="section platform" id="plataforma" ref={section}>
+      <Opener shape="modules" flip title={c.title} sub={c.sub} />
       <div className="wrap">
-        <SectionHead kicker={c.kicker} title={c.title} sub={c.sub} />
         <div className="pf-grid" ref={stage}>
           <div className="pf-side">
             <ul className="pf-tools" role="tablist" aria-label={c.kicker}>

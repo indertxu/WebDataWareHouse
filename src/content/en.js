@@ -80,7 +80,7 @@ export default {
   },
   platform: {
     kicker: 'The platform',
-    title: 'One login. Four modules. The same data.',
+    title: 'One login.\nFour modules.\nThe same data.',
     sub: 'Everything lives in the cloud: everyone in your company sees the same numbers from any browser. License only the modules you need.',
     core: 'All four read the same gold',
     auto: 'Click one to see it',

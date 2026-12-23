@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { Icon, useTyped } from './ui.jsx'
 import { useLang } from '../i18n.jsx'
 import { zoomOf } from '../fit.js'
+import { Stage } from '../field/Field.jsx'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -35,6 +36,7 @@ export function Manifesto() {
   })
   return (
     <section className="section manifesto" ref={ref} aria-label={c.text}>
+      <Stage shape="orbit" className="bleed" />
       <div className="wrap">
         <p className="mf-text" aria-hidden="true" ref={textRef}>
           {words.map((w, i) => {
@@ -170,12 +172,10 @@ export function ChapterRail() {
       {state.show && (
         <motion.nav className="rail" aria-label={c.title}
           initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.4, ease }}>
-          <p className="rail-t">{c.title}</p>
           <ol>
             {c.items.map((x, i) => (
               <li key={x.n} className={`${i === state.active ? 'is-on' : ''} ${state.prog[i] >= 1 ? 'is-done' : ''}`}>
                 <a href={`#${x.from}`} onClick={go(x.from)}>
-                  <span className="rail-n">{x.n}</span>
                   <span className="rail-l">{x.label}</span>
                 </a>
                 <span className="rail-bar"><span style={{ transform: `scaleY(${state.prog[i]})` }} /></span>

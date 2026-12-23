@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import { Icon, Reveal, SectionHead } from './ui.jsx'
+import { Icon, Opener, Reveal } from './ui.jsx'
+import { field } from '../field/params.js'
 import { useLang } from '../i18n.jsx'
 import { REPORTING_URL } from '../config.js'
 import { GhostCursor, TypedQuery, useGhostScript } from './Fx.jsx'
@@ -51,8 +52,8 @@ export function Repository() {
   const a = c.audiences.find((x) => x.key === aud)
   return (
     <section className="section repo" id="repositorio">
+      <Opener shape="database" flip kicker={c.kicker} title={c.title} sub={c.sub} />
       <div className="wrap">
-        <SectionHead num="01" kicker={c.kicker} title={c.title} sub={c.sub} />
         <div className="repo-grid tool-body">
         <div>
           <p className="repo-who">{c.who}</p>
@@ -149,11 +150,12 @@ export function Ifrs() {
   const effect1 = k.years[0].rent - k.years[0].ifrs
   const entries = [k.L, k.interest, -l.pay, k.dep, -l.pay]
   const pick = (i) => { setTouched(true); setSel(i) }
+  useEffect(() => { field.lease = k.years.map((_, y) => k.liab[y * 12] / k.L) }, [k])
 
   return (
     <section className="section ifrs" id="ifrs">
+      <Opener shape="bars" kicker={c.kicker} title={c.title} sub={c.sub} />
       <div className="wrap">
-        <SectionHead num="02" big kicker={c.kicker} title={c.title} sub={c.sub} />
         <div className="ifrs-grid tool-body">
           <Reveal tilt className="panel ifrs-panel">
             <div ref={box}>
@@ -284,6 +286,7 @@ export function Planning() {
   const g = useSpring(drv + SCEN[sc].g, P_SPRING)
   const cv = useSpring(SCEN[sc].curve ? 1 : 0, P_SPRING)
   useEffect(() => { g.set(drv + SCEN[sc].g); cv.set(SCEN[sc].curve ? 1 : 0) }, [drv, sc]) // eslint-disable-line
+  useEffect(() => { field.growth = drv + SCEN[sc].g }, [drv, sc])
   const nf = (n, d = 1) => new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n)
   const money = (n) => (lang === 'es' ? `${nf(n)} M €` : `€${nf(n)}M`)
   const base = ACT.reduce((a, b) => a + b, 0)
@@ -295,8 +298,8 @@ export function Planning() {
 
   return (
     <section className="section plan" id="fpa">
+      <Opener shape="terrain" flip kicker={c.kicker} title={c.title} sub={c.sub} />
       <div className="wrap">
-        <SectionHead num="03" big kicker={c.kicker} title={c.title} sub={c.sub} />
         <div className="plan-grid tool-body">
         <div className="tool-aside">
           <Checks items={c.features.slice(0, 3)} />
@@ -367,6 +370,7 @@ export function Reporting() {
   const nf = (n, d = 1) => new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n)
   const money = (n) => (lang === 'es' ? `${nf(n)} M €` : `€${nf(n)}M`)
   const level = path.length
+  useEffect(() => { field.level = level }, [level])
   const total = R_COMP.reduce((a, [, v]) => a + v, 0)
   let rows, title, value
   if (level === 0) { rows = R_COMP.map(([n, v]) => [n, v]); title = c.start; value = total }
@@ -377,8 +381,8 @@ export function Reporting() {
 
   return (
     <section className="section report" id="reporting">
+      <Opener shape="drill" kicker={c.kicker} title={c.title} sub={c.sub} />
       <div className="wrap">
-        <SectionHead num="04" big kicker={c.kicker} title={c.title} sub={c.sub} />
         <div className="report-grid tool-body">
         <Reveal tilt className="panel report-panel">
           <div className="rp-in" ref={panel} onPointerDown={() => setTouched(true)}>
@@ -400,7 +404,7 @@ export function Reporting() {
                     <li key={n}>
                       <button onClick={() => setPath([...path, i])}>
                         <span className="rp-n">{n}</span>
-                        <span className="rp-track"><motion.span style={{ originX: 0 }} initial={{ scaleX: 0 }} animate={{ scaleX: v / max }} transition={{ duration: 0.6, delay: 0.05 * i, ease }} /></span>
+                        <span className="rp-track"><motion.span initial={{ width: '0%' }} animate={{ width: `${(v / max) * 100}%` }} transition={{ duration: 0.6, delay: 0.05 * i, ease }} /></span>
                         <span className="rp-v">{money(v)}</span>
                         <Icon name="right" size={14} />
                       </button>

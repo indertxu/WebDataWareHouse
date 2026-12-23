@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
-import { Icon, SectionHead } from './ui.jsx'
+import { Icon, Opener } from './ui.jsx'
+import { field } from '../field/params.js'
 import { useLang } from '../i18n.jsx'
 import { onAnchor } from '../scroll.js'
 
@@ -40,41 +41,37 @@ export default function Problem() {
   const [after, setAfter] = useState(false)
   const [touched, setTouched] = useState(false)
   const listRef = useRef(null)
+  const demo = useRef(null)
+  const top = useRef(null)
+  const topIn = useInView(top, { once: true, amount: 0.3 })
   const inView = useInView(listRef, { once: true, amount: 0.35 })
   const reduce = useReducedMotion()
 
   // Una sola vez: al entrar en pantalla, enseña el cambio y vuelve, para invitar a pulsar.
   useEffect(() => {
-    if (!inView || touched || reduce) return
+    if (!topIn || touched || reduce) return
     const a = setTimeout(() => setAfter(true), 1800)
     const b = setTimeout(() => setAfter(false), 4800)
-    return () => { clearTimeout(a); clearTimeout(b) }
-  }, [inView]) // eslint-disable-line
+    demo.current = () => { clearTimeout(a); clearTimeout(b) }
+    return demo.current
+  }, [topIn]) // eslint-disable-line
+  useEffect(() => { field.merge = after ? 1 : 0 }, [after])
 
-  const pick = (v) => { setTouched(true); setAfter(v) }
+  const pick = (v) => { demo.current?.(); setTouched(true); setAfter(v) }
   const n = c.rows.length
 
   return (
-    <section className="section problem" id="problema">
+    <section className="section problem" id="problema" ref={top}>
+      <Opener shape="copies" title={c.title} sub={c.sub} stage={(
+        <p className="tally" aria-live="polite">
+          <b className={after ? 'is-after' : ''}>{after ? (c.tallyAfterNum ?? 0) : (c.tallyBeforeNum ?? n)}</b>
+          <span>{after ? c.tallyAfter : c.tallyBefore}</span>
+        </p>
+      )}>
+        <BigSwitch on={after} onChange={pick} labels={[c.before, c.after]} hint={c.hint} touched={touched} />
+      </Opener>
       <div className="wrap">
-        <div className="problem-top">
-          <SectionHead kicker={c.kicker} title={c.title} sub={c.sub} />
-          <div className="tally" aria-live="polite">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span key={after ? 'a' : 'b'} className={`tally-num ${after ? 'is-after' : ''}`}
-                initial={{ y: 40, opacity: 0, filter: 'blur(8px)' }} animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-                exit={{ y: -40, opacity: 0, filter: 'blur(8px)' }} transition={{ duration: 0.5, ease }}>
-                {after ? (c.tallyAfterNum ?? 0) : (c.tallyBeforeNum ?? n)}
-              </motion.span>
-            </AnimatePresence>
-            <span className="tally-label">{after ? c.tallyAfter : c.tallyBefore}</span>
-          </div>
-        </div>
-
         <div className={`compare ${after ? 'is-after' : ''}`}>
-          <div className="compare-bar">
-            <BigSwitch on={after} onChange={pick} labels={[c.before, c.after]} hint={c.hint} touched={touched} />
-          </div>
           <ol className="problem-list" ref={listRef} onClick={() => pick(!after)}>
             {c.rows.map((r, i) => (
               <motion.li key={r.topic} className="prow"

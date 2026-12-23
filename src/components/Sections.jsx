@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { Button, Icon, Reveal, SectionHead } from './ui.jsx'
 import Logo from './Logo.jsx'
+import { Stage } from '../field/Field.jsx'
 import { useLang } from '../i18n.jsx'
 import { onAnchor } from '../scroll.js'
 import { openCookieSettings } from '../consent.js'
@@ -17,7 +18,7 @@ export function Faq() {
     <section className="section faq" id="preguntas">
       <div className="wrap faq-grid">
         <div className="faq-side">
-          <SectionHead kicker={c.kicker} title={c.title} />
+          <SectionHead title={c.title} />
           <Reveal className="faq-contact" delay={0.2}>
             <b>{c.contact.title}</b>
             <span>{c.contact.text}</span>
@@ -401,6 +402,7 @@ export function Footer() {
   const c = t.footer
   return (
     <footer className="footer">
+      <Stage shape="word" className="footer-word" />
       <div className="wrap footer-grid">
         <div>
           <Logo tagline />
